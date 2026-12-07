@@ -13,11 +13,11 @@
     "deploy": "astro build && wrangler pages deploy dist --project-name=notes-site"
   },
   "dependencies": {
-    "astro": "^7.4.0",
-    "sharp": "^0.35.5"
+    "astro": "^7.4.13",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "wrangler": "^4.151.0"
+    "wrangler": "^4.169.1"
   },
   "allowScripts": {
     "esbuild": true
