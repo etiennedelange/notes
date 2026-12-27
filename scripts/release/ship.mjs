@@ -24,12 +24,13 @@ import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { branchHasCommits, pushBranch } from "./push.mjs";
 import { changelogSection, parseVersion, readVersion, setVersion } from "./release.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const REPO = "etiennedelange/notes";
 // The workflows behind the required checks (`frontend`, `rust`); keep in step with
-// scripts/release/github-settings.sh. Their runs on the PR are what auto-merge waits for.
+// the "Protect main" ruleset. Their runs on the PR are what auto-merge waits for.
 const CI_WORKFLOWS = ["CI", "Rust"];
 // How often to look at the PR once CI is green; GitHub's API allows this easily.
 const POLL_MS = 5_000;
@@ -230,17 +231,17 @@ async function main(argv) {
   if (!pr) {
     step(`Preparing ${branch}`);
     const remoteBranch = git("ls-remote", "--heads", "origin", branch);
-    if (remoteBranch) {
+    if (remoteBranch && branchHasCommits(root, branch)) {
       // Pushed by an earlier run that stopped before the PR.
       git("switch", "--quiet", "-C", branch, `origin/${branch}`);
     } else {
       git("switch", "--quiet", "-C", branch, "origin/main");
       setVersion(version);
       git("add", "src-tauri/Cargo.toml", "src-tauri/Cargo.lock", "CHANGELOG.md");
-      // Signs as configured (commit.gpgsign).
+      // Signs as configured (commit.gpgsign); on a runner, pushBranch has GitHub sign it.
       if (!show("git", ["commit", "--quiet", "-m", `Release ${version}`]))
         fail("git commit failed (see above). Fix it and run this again.");
-      git("push", "--quiet", "-u", "origin", branch);
+      pushBranch({ root, repo: REPO, branch });
     }
 
     step("Opening the PR");
@@ -271,7 +272,7 @@ async function main(argv) {
       gh("pr", "merge", "-R", REPO, String(pr.number), "--squash", "--auto");
     } catch {
       fail(
-        `couldn't turn on auto-merge for ${pr.url}.\nRun scripts/release/github-settings.sh once (it allows auto-merge and sets the required checks), then run this again.`,
+        `couldn't turn on auto-merge for ${pr.url}.\nCheck that auto-merge is allowed (Settings > General) and that the "Protect main" ruleset has the required checks (Settings > Rules), then run this again.`,
       );
     }
     step("Waiting for CI (Ctrl+C is safe; run the same command again to carry on)");

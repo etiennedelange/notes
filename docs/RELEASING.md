@@ -68,8 +68,10 @@ without your machine, so it also works from a phone or from a Claude
 session. Leave the version empty for the next patch. It runs
 `ship.mjs --yes --no-follow` on `main`, so the checks, the resuming and
 the PR are identical; it stops once the tag is pushed, and the Release
-run takes over from there. The release commit is authored by whoever
-started the run (unsigned, but it's squashed into `main` anyway).
+run takes over from there. The runner has no signing key and `main`
+requires signed commits, so the release commit is made through GitHub's
+API, which signs it (`scripts/release/push.mjs`); its author is the
+token's owner.
 
 It pushes and opens the PR with the `RELEASE_TOKEN` secret, a
 fine-grained personal access token limited to this repo with **Contents**,
@@ -198,20 +200,18 @@ needs the key in `TAURI_SIGNING_PRIVATE_KEY`, or that same `--config`.
 
 ## Repository settings
 
-`scripts/release/github-settings.sh` applies these. Run it once after
-`gh auth login`, and again after changing it:
+These are set on GitHub, under **Settings → General**, **Settings → Rules →
+Rulesets** and **Issues → Labels**:
 
 - squash merge only, with the PR title and body as the commit message;
 - head branches deleted after merging; auto-merge and "Update branch"
   allowed;
-- ruleset **main** (replacing the hand-made "Protect main"): changes only
-  through a PR, squash only, linear history, no force-push or deletion,
+- ruleset **Protect main**: changes only through a PR, squash only, linear history, no force-push or deletion,
   open review threads must be resolved, and the `frontend` and `rust` jobs
   must pass. A solo PR needs no approving review;
 - ruleset **release tags**: `v*` tags can be created but not moved or
   deleted;
 - the `feature`, `bug` and `skip-changelog` labels.
 
-`pnpm release` needs auto-merge, so run the script before the first release.
-The required checks are CI's job names, so rename them there and in the
-script together.
+`pnpm release` needs auto-merge. The required checks are CI's job names, so
+rename them there and in the ruleset together.
