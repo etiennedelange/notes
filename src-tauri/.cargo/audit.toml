@@ -1,25 +1,18 @@
 # cargo-audit configuration.
-# Every entry below is an *unmaintained* or *unsound* warning in a transitive
-# dependency of Tauri. None is a vulnerability, and none can be fixed from this
-# crate -- they clear when Tauri bumps the dependency upstream. Re-check on each
-# Tauri upgrade and drop entries that no longer fire.
+# Every entry below is in a transitive dependency of Tauri and can't be fixed from
+# this crate -- they clear when Tauri bumps the dependency upstream. All are
+# *unmaintained* warnings, except the zbus one, a vulnerability in code that only
+# the Linux build contains. Re-check on each Tauri upgrade and drop
+# entries that no longer fire.
 
 [advisories]
 ignore = [
-    # unic-* 0.9.0: unmaintained, pulled in by urlpattern 0.3 -> tauri-utils.
-    "RUSTSEC-2025-0081", # unic-char-property
-    "RUSTSEC-2025-0075", # unic-char-range
-    "RUSTSEC-2025-0080", # unic-common
-    "RUSTSEC-2025-0100", # unic-ucd-ident
-    "RUSTSEC-2025-0098", # unic-ucd-version
-
     # zbus 5 helper crates: unmaintained, pulled in by tauri-plugin-opener
-    # (Linux D-Bus) -> zbus 5.19.
+    # (Linux D-Bus) -> zbus 5.19. Not in the Windows/macOS target tree.
     "RUSTSEC-2026-0370", # zvariant
     "RUSTSEC-2026-0371", # zbus_names
     "RUSTSEC-2026-0372", # zvariant_derive
-
-    # Linux-only build graph; not present in the Windows/macOS target tree.
-    "RUSTSEC-2024-0370", # proc-macro-error 1.0.4: unmaintained
-    "RUSTSEC-2024-0429", # glib 0.18.5: unsound VariantStrIter iterator impls
+    # A local D-Bus peer can cut the connection. Fixed only in zbus 6.9.0, and
+    # tauri-plugin-opener still needs zbus 5.
+    "RUSTSEC-2026-0724", # zbus
 ]

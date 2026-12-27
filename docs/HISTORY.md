@@ -15,6 +15,16 @@ which part of the repo it touched (`app` and/or `site`).
 
 ---
 
+## 2026-12-27 — zbus advisory waived, vite-plus pair realigned [app]
+
+- `cargo audit` went red on RUSTSEC-2026-0724 (`zbus`). It is fixed only in
+  6.9.0 and `tauri-plugin-opener` still needs zbus 5, so it is waived in
+  `src-tauri/.cargo/audit.toml`; the Windows and macOS builds don't contain
+  zbus. Seven older waivers no longer matched anything and are gone.
+- `vite-plus-core` changed its version numbers (1.6.0, then 8.3.8000), so
+  Dependabot moved `vite-plus` alone and the build failed. The catalog's core
+  version must be the one `vite-plus` pins: 8.4.4001 for 1.11.1.
+
 ## 2026-10-24 — Workflow and supply-chain hardening [app] [site]
 
 - Every checkout now drops the token (`persist-credentials: false`) except
