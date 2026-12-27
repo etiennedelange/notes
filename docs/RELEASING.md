@@ -68,8 +68,10 @@ without your machine, so it also works from a phone or from a Claude
 session. Leave the version empty for the next patch. It runs
 `ship.mjs --yes --no-follow` on `main`, so the checks, the resuming and
 the PR are identical; it stops once the tag is pushed, and the Release
-run takes over from there. The release commit is authored by whoever
-started the run (unsigned, but it's squashed into `main` anyway).
+run takes over from there. The runner has no signing key and `main`
+requires signed commits, so the release commit is made through GitHub's
+API, which signs it (`scripts/release/push.mjs`); its author is the
+token's owner.
 
 It pushes and opens the PR with the `RELEASE_TOKEN` secret, a
 fine-grained personal access token limited to this repo with **Contents**,
