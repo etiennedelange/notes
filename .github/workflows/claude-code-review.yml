@@ -1,19 +1,16 @@
 name: Claude Code Review
 
+# Opt-in: Claude reviews a pull request only when the claude-review label is added to it. For another
+# review, remove the label and add it again.
 on:
   pull_request:
-    types: [opened, synchronize, ready_for_review, reopened]
+    types: [labeled]
     # Optional: Only run on specific file changes
     # paths:
     #   - "src/**/*.ts"
     #   - "src/**/*.tsx"
     #   - "src/**/*.js"
     #   - "src/**/*.jsx"
-
-# Each push to a PR starts a fresh review; only the latest commit matters.
-concurrency:
-  group: claude-review-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
 
 permissions: {}
 
@@ -22,11 +19,11 @@ jobs:
     # Fork PRs don't get repository secrets, so the action would fail for
     # every outside contributor. Only review PRs from branches in this repo.
     # Dependabot runs get Dependabot's secret store, not the repo's, so the
-    # same applies to its PRs. Drafts wait until they're marked ready.
+    # same applies to its PRs.
     if: |
+      github.event.label.name == 'claude-review' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.user.login != 'dependabot[bot]' &&
-      !github.event.pull_request.draft
+      github.event.pull_request.user.login != 'dependabot[bot]'
     # Optional: Filter by PR author
     # if: |
     #   github.event.pull_request.user.login == 'external-contributor' ||
@@ -49,6 +46,10 @@ jobs:
 
       - name: Run Claude Code Review
         id: claude-review
+        env:
+          # The plugin's sub-agents would otherwise pick their own models.
+          CLAUDE_CODE_SUBAGENT_MODEL: claude-sonnet-5-6
+          CLAUDE_CODE_SUBAGENT_MODEL_FORCE: "1"
         uses: anthropics/claude-code-action@eb56b6666facdbd501035f4a0269d8caee2e7a8b # v1.0.289
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -56,7 +57,7 @@ jobs:
           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
           plugins: 'code-review@claude-code-plugins'
           prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'
-          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
+          claude_args: '--model claude-sonnet-5-6 --allowedTools "mcp__github_inline_comment__create_inline_comment"'
           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
           # or https://code.claude.com/docs/en/cli-reference for available options
 
