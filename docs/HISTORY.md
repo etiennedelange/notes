@@ -15,6 +15,16 @@ which part of the repo it touched (`app` and/or `site`).
 
 ---
 
+## 2026-12-28 — Claude reviews no longer use a stored token [app] [site]
+
+- `claude-code-review.yml` now calls the shared workflow in
+  `etiennedelange/workflows`, which signs in with Workload Identity
+  Federation. Reviews are billed to the Claude API, not the Claude plan. They
+  are still opt-in with the `claude-review` label, on Sonnet 5.6.
+- `claude.yml` (`@claude` mentions) is gone. It needed
+  `CLAUDE_CODE_OAUTH_TOKEN`, and the sign-in rule accepts only pull request
+  reviews. It last ran in September.
+
 ## 2026-12-28 — Claude reviews are opt-in [app] [site]
 
 - `claude-code-review.yml` runs only when the `claude-review` label is added
