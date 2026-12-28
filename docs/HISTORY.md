@@ -15,6 +15,15 @@ which part of the repo it touched (`app` and/or `site`).
 
 ---
 
+## 2026-12-28 — Claude reviews are opt-in [app] [site]
+
+- `claude-code-review.yml` runs only when the `claude-review` label is added
+  to a PR, not on every push, to use less of the Claude plan. For another
+  review, remove the label and add it again.
+- It uses Sonnet 5.6, including for the review plugin's sub-agents.
+- The `concurrency` block is gone: adding any other label during a review
+  would have cancelled it.
+
 ## 2026-12-27 — zbus advisory waived, vite-plus pair realigned [app]
 
 - `cargo audit` went red on RUSTSEC-2026-0724 (`zbus`). It is fixed only in
