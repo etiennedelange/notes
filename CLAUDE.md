@@ -34,6 +34,10 @@ and the site, and doesn't belong in commit messages or `PRODUCT.md`:
 - [`docs/RELEASING.md`](./docs/RELEASING.md) — how to branch, cut a
   release (`pnpm release`, or `pnpm release <x.y.z>`) and keep the in-app updater working.
 
+`docs/` is an Open Knowledge Format (OKF) v0.3 bundle: start at
+[`docs/index.md`](./docs/index.md). New pages need `type`, `title` and
+`description` frontmatter and an entry in the index.
+
 User-visible app changes also get a line under `[Unreleased]` in
 [`CHANGELOG.md`](./CHANGELOG.md), in the same PR. It becomes the release
 notes and what the in-app updater shows. `pnpm release` dates the section,

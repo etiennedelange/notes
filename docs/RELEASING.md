@@ -1,3 +1,10 @@
+---
+type: Playbook
+title: Branches and releases
+description: How changes reach main, how a release is cut, and how installed copies update themselves.
+tags: [releases, ci, updater]
+---
+
 # Branches and releases
 
 How changes reach `main`, how a release is cut, and how installed copies

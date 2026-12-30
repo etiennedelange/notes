@@ -1,3 +1,10 @@
+---
+type: Decision Log
+title: History
+description: Dated log of notable work and decisions in the app and the site, with the reasons behind them, newest first.
+tags: [decisions, history]
+---
+
 # History
 
 A running log of notable work across this repo — the Notes app (`src/`,
@@ -14,6 +21,13 @@ changed and why (if the "why" isn't obvious from the commit itself), and
 which part of the repo it touched (`app` and/or `site`).
 
 ---
+
+## 2026-12-30 — Project docs are an Open Knowledge Format bundle [app] [site]
+
+- Project docs are an Open Knowledge Format (OKF) v0.3 bundle in `docs/`:
+  the existing files gained frontmatter, and `index.md` lists every page.
+  `architecture.md` is new.
+- Decided by the owner, who wants a standard format that agents can read.
 
 ## 2026-12-28 — Claude reviews no longer use a stored token [app] [site]
 
