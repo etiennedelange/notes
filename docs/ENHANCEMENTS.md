@@ -1,3 +1,10 @@
+---
+type: Backlog
+title: Future Enhancements
+description: Deferred ideas for the app and the site, with why they matter and what blocks them, plus the ones since done.
+tags: [backlog]
+---
+
 # Future Enhancements
 
 A backlog of ideas for this repo — the Notes app and the marketing site —
