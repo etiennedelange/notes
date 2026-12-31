@@ -15,6 +15,16 @@ which part of the repo it touched (`app` and/or `site`).
 
 ---
 
+## 2026-12-31 — zbus fixed instead of waived, field-offset replaced [app]
+
+- `cargo audit` went red again: two new advisories (RUSTSEC-2026-0740 and
+  -0741), and `field-offset` 0.3.6 was withdrawn from crates.io. `zbus`
+  5.19.2 now has the fixes backported, so the RUSTSEC-2026-0724 waiver from
+  27 December is gone. `field-offset` is on 0.3.8. All three are in the Linux
+  build only.
+- `vite-plus` 1.12.0 moved together with its Vite core, 8.4.5000.
+  Dependabot updated only the first, and Vite+ won't run when they differ.
+
 ## 2026-12-28 — Claude reviews no longer use a stored token [app] [site]
 
 - `claude-code-review.yml` now calls the shared workflow in
