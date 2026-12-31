@@ -23,3 +23,5 @@ overrides:
   # others; fixed in domutils 4.1.0, css-what 8.1.0). Drop these once svgo moves up.
   "svgo>css-select": "^7.0.0"
   "svgo>css-what": "^8.1.0"
+  # Cloudflare's tools pin 8.23.1, which has known vulnerabilities. Drop this once they move on.
+  ws@8.23.1: 8.23.4
