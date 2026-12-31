@@ -1,8 +1,7 @@
 # cargo-audit configuration.
 # Every entry below is in a transitive dependency of Tauri and can't be fixed from
 # this crate -- they clear when Tauri bumps the dependency upstream. All are
-# *unmaintained* warnings, except the zbus one, a vulnerability in code that only
-# the Linux build contains. Re-check on each Tauri upgrade and drop
+# *unmaintained* warnings. Re-check on each Tauri upgrade and drop
 # entries that no longer fire.
 
 [advisories]
@@ -12,7 +11,4 @@ ignore = [
     "RUSTSEC-2026-0370", # zvariant
     "RUSTSEC-2026-0371", # zbus_names
     "RUSTSEC-2026-0372", # zvariant_derive
-    # A local D-Bus peer can cut the connection. Fixed only in zbus 6.9.0, and
-    # tauri-plugin-opener still needs zbus 5.
-    "RUSTSEC-2026-0724", # zbus
 ]
